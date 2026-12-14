@@ -399,11 +399,11 @@ html.motion .unit--question .scroll-cue {
 
 .no {
   margin-top: 0.12em;
-  font-size: clamp(5rem, 15vw, 15rem);
-  font-weight: 750;
-  line-height: 0.82;
-  letter-spacing: -0.065em;
-  margin-left: -0.06em;
+  max-width: 22ch;
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
   color: var(--accent);
 }
 
@@ -844,10 +844,6 @@ html.motion .unit--question .scroll-cue {
   .question {
     font-size: clamp(2.4rem, 11vw, 4rem);
     width: auto;
-  }
-
-  .no {
-    font-size: clamp(5rem, 34vw, 9rem);
   }
 
   .stat__num {

@@ -4,7 +4,7 @@ Feature: CapitolAlpha research site
     Given I am on the research site
     Then the page title contains "CapitolAlpha"
     And the question asks whether members beat the market
-    And the answer reads "No."
+    And the answer reads "We find no statistically significant evidence that they do."
 
   Scenario: The primary test shows the pre-planned result
     Given I am on the research site
