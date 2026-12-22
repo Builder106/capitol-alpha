@@ -229,6 +229,8 @@ def test_calendar_time_alpha_recovers_alpha_and_holding_days():
     assert result["alpha_daily"] == pytest.approx(0.002, abs=1e-4)
     assert result["lag"] == es.newey_west_lag(15)
     assert result["p"] < 0.001
+    assert result["beta_Mkt-RF"] == pytest.approx(1.0, abs=0.05)
+    assert set(result) >= {f"beta_{name}" for name in es.FOUR_FACTOR}
     fixed = es.calendar_time_alpha(returns, factors, events, "date", holding_days=10, lag=4)
     assert fixed["lag"] == 4
     assert fixed["alpha_daily"] == result["alpha_daily"]

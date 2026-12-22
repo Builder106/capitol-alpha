@@ -273,8 +273,13 @@ def factor_alpha(
     coef, resid = ols(excess.to_numpy(), loadings)
     design = np.column_stack([np.ones(len(excess)), loadings])
     lag = newey_west_lag(len(excess)) if lag is None else lag
-    se = math.sqrt(newey_west(design, resid, lag)[0, 0])
+    ses = np.sqrt(np.diag(newey_west(design, resid, lag)))
+    se = float(ses[0])
     t = coef[0] / se
+    betas = {}
+    for name, b, s in zip(model, coef[1:], ses[1:]):
+        betas[f"beta_{name}"] = float(b)
+        betas[f"t_{name}"] = float(b / s)
     return {
         "alpha_daily": float(coef[0]),
         "se": se,
@@ -282,6 +287,7 @@ def factor_alpha(
         "p": normal_p(t),
         "days": len(excess),
         "lag": lag,
+        **betas,
     }
 
 
