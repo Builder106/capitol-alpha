@@ -240,3 +240,23 @@ day's equal-weighted average. This affects 155 of 168,541 held stock-days
   45-day outer limit can be checked from the snapshot.
 - Reading the full texts of the closest prior papers (see
   `docs/paper/literature.md`).
+
+## Momentum loadings (added 2026-12-21)
+
+Added after the results were known, to check whether members buy stocks that
+had already been rising. Momentum is already in the four-factor model, so this
+reports the loadings, not a new alpha. The data were fetched again on
+2026-12-21. The French factor file had been revised (now through 2026-10-30,
+SHA-256 `957f074a4e87ac01c67da6983e08e55960d24052579fc29e974e0a71bb980ae3`),
+so the alphas differ slightly from the tables above.
+
+62-day copy portfolio, loadings with Newey-West t in parentheses:
+
+| Portfolio | Alpha (annual) | Market | Size | Value | Momentum |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| House purchases | -1.70% (-0.69) | 1.03 (68.7) | 0.25 (10.5) | 0.16 (8.7) | -0.04 (-2.8) |
+| Stocks sold, held long | 0.87% (0.31) | 1.01 (75.4) | 0.20 (11.3) | 0.11 (6.1) | -0.15 (-12.3) |
+
+Members tilt slightly toward stocks with weak past-year returns when they
+buy, and more strongly when they sell. The momentum loading on purchases is
+-0.04 at 20 days and -0.07 at 125 days.

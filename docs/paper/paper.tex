@@ -308,6 +308,32 @@ The control detects an effect. By the rule fixed in advance, an alpha that is po
 
 The control does not show that members have no information, and it does not predict what Congress would have earned. The two groups differ in firm size, trade size, the number of stocks held, and the filing lag (two business days for a Form 4, a median of 13 days for the House). Insider purchases cluster in small, thinly traded stocks, and the portfolio is equal-weighted and ignores trading costs, so the result says the method finds abnormal returns, not that an investor could profit.
 
+\subsection{Exposure to momentum}\label{sec:momentum}
+
+Momentum is one of the four factors, so neither alpha above can come from buying stocks that had already been rising. The loadings show which way each group leans. Table~\ref{tab:momentum} reports the factor loadings of the 62-day copy portfolios. Both groups load negatively on momentum: they tilt toward stocks with weak returns over the past year. For House purchases the tilt is small ($-0.04$, $t = -2.8$). Stocks that members sold load more heavily ($-0.15$), and so do insider purchases ($-0.14$), which also lean strongly toward small and value stocks. This fits the run-up in Section~\ref{sec:runup}: that pattern is a gain over the factor model in the months just before the trade, while the momentum factor sorts on returns over the prior year, skipping the latest month.
+
+This analysis was added on 21 December 2026 after the results were known, and was not in the plan. It needed the data to be fetched again. Kenneth French's library had revised its factor files since the main run (the new files run through October 2026), so the alphas in Table~\ref{tab:momentum} differ slightly from the ones above: \m1.70\% ($t = \m0.69$) for Congress against \m1.63\%, and 8.38\% ($t = 2.60$) for insiders against 8.50\%. No conclusion changes.
+
+\begin{table}[H]
+\centering
+\caption{Factor loadings of the 62-day copy portfolios (added after review)}\label{tab:momentum}
+\begin{tabular}{lrrrrr}
+\toprule
+ & Alpha (annual) & Market & Size & Value & Momentum \\
+\midrule
+House purchases & \m1.70\% & 1.03 & 0.25 & 0.16 & \m0.04 \\
+ & ($\m0.69$) & (68.7) & (10.5) & (8.7) & ($\m2.8$) \\
+Stocks sold, held long & 0.87\% & 1.01 & 0.20 & 0.11 & \m0.15 \\
+ & (0.31) & (75.4) & (11.3) & (6.1) & ($\m12.3$) \\
+Insider purchases & 8.38\% & 0.97 & 0.89 & 0.31 & \m0.14 \\
+ & (2.60) & (36.5) & (31.7) & (10.1) & ($\m7.1$) \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\parbox{0.9\linewidth}{\footnotesize Coefficients from the calendar-time regressions of Tables~\ref{tab:calendar} and~\ref{tab:control}, rerun on the factor files downloaded on 21 December 2026. Newey--West $t$-statistics in parentheses.}
+\end{table}
+
 \section{How long members take to disclose}\label{sec:lag}
 
 Table~\ref{tab:lag} and Figure~\ref{fig:lag} describe disclosure delays for House trades of every transaction type in the snapshot from 2020 to 2025. Of the snapshot's 16,202 rows, 15,193 remain after duplicates are removed and 14,109 have a transaction date in that period; setting aside the rows listed under the table leaves 12,650 trades, all from the House. The legal deadline is the earlier of 30 days after the filer learns of a transaction and 45 days after it. The snapshot has no notification dates, so only the 45-day outer limit can be checked: a trade counts as past the limit when it was disclosed more than 45 days after the transaction date, and a filing counts when it lists at least one such trade. The measured share is therefore the share past the 45-day limit in this snapshot, not a bound on statutory violations: trades disclosed within 45 days may still have missed the 30-day rule, which would push the true share up, and amendments that re-list trades already reported on time would push it down. Most trades are disclosed well within the outer limit: the median delay is 13 days overall and between 8 and 22 days in every year. Across the six years, 833 of 12,650 trades (6.6\%) were disclosed more than 45 days after the trade, in 69 of 1,965 filings, by 48 of 210 members.

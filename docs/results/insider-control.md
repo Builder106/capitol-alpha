@@ -109,3 +109,20 @@ taken as alpha divided by t.
 The plan says to release the cleaned list of insider events. That has not
 been done: the event file carries CRSP identifiers, so it needs a decision on
 what is safe to publish.
+
+## Momentum loadings (added 2026-12-21)
+
+Added after the results were known. Rerun on 2026-12-21 with the SEC files
+fetched again and the revised French factor file (through 2026-10-30,
+SHA-256 `957f074a4e87ac01c67da6983e08e55960d24052579fc29e974e0a71bb980ae3`).
+The sample is unchanged (73,986 purchases); the 62-day alpha is now 8.38%
+(t = 2.60), against 8.50% above.
+
+| Holding days | Alpha (annual) | Market | Size | Value | Momentum |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 20 | 24.82% (6.57) | 0.95 (30.6) | 0.86 (27.1) | 0.34 (9.8) | -0.12 (-5.8) |
+| 62 | 8.38% (2.60) | 0.97 (36.5) | 0.89 (31.7) | 0.31 (10.1) | -0.14 (-7.1) |
+| 125 | 4.42% (1.35) | 0.97 (36.3) | 0.91 (33.2) | 0.29 (9.6) | -0.15 (-7.5) |
+
+Insiders lean toward small, value and past-year losing stocks. Because
+momentum is a factor in the model, the alpha is not momentum.
