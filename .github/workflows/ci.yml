@@ -50,7 +50,10 @@ jobs:
         run: uv sync --frozen --group dev
 
       - name: Python dependency audit
-        run: uv run --with pip-audit pip-audit
+        # GHSA-rr9w-vmjp-9cg9: Pillow ImageMath overflow, no fixed release yet.
+        # Pillow comes in through pdfplumber and ImageMath is never called.
+        # Drop the ignore once Pillow ships a fix.
+        run: uv run --with pip-audit pip-audit --ignore-vuln GHSA-rr9w-vmjp-9cg9
 
       - name: License compliance check
         run: uv run --with pip-licenses pip-licenses --fail-on="AGPL;GPL"
