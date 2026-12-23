@@ -9,7 +9,7 @@
   "devDependencies": {
     "@playwright/test": "1.66.1",
     "@types/node": "^26.6.12",
-    "playwright-bdd": "^9.2.1",
+    "playwright-bdd": "^10.0.0",
     "typescript": "~7.0.2"
   }
 }
